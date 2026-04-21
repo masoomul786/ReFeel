@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReFeel — Rediscover Yourself</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="nebula"></div>
+
+<!-- DESKTOP LAYOUT -->
+<div class="desktop">
+
+  <!-- TOP NAV -->
+  <nav class="topnav">
+    <div class="logo">Re<em>Feel</em></div>
+    <div class="nav-links">
+      <a onclick="goScreen('s-input')">Try it</a>
+      <a onclick="scrollToFeatures()">Features</a>
+      <a onclick="goScreen('s-sub')">Pricing</a>
+    </div>
+    <button class="nav-cta" onclick="goScreen('s-home')">Open App</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="live-dot"></span>
+      Lost &amp; Found · UCI Design-a-thon 2026
+    </div>
+    <h1>Rediscover yourself<br>through <em>shared feeling</em></h1>
+    <p>When you feel lost, ReFeel helps you find your way back — through AI-guided emotional understanding, healing content, and quiet human connection.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="goScreen('s-input')">Begin your journey</button>
+      <button class="btn-outline" onclick="goScreen('s-sub')">View plans</button>
+    </div>
+  </section>
+
+  <!-- MAIN LAYOUT -->
+  <div class="main-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar left-sidebar" id="left-sidebar">
+      <div class="sidebar-card">
+        <div class="sc-label">Your journey</div>
+        <div class="flow-steps" id="flow-steps">
+          <div class="fstep active" data-screen="s-home">
+            <div class="fstep-num">1</div>
+            <div class="fstep-info">
+              <div class="fstep-title">Open ReFeel</div>
+              <div class="fstep-sub">Safe space, no judgment</div>
+            </div>
+          </div>
+          <div class="fstep" data-screen="s-input">
+            <div class="fstep-num">2</div>
+            <div class="fstep-info">
+              <div class="fstep-title">Share your feelings</div>
+              <div class="fstep-sub">Write freely or pick a mood</div>
+            </div>
+          </div>
+          <div class="fstep" data-screen="s-ai">
+            <div class="fstep-num">3</div>
+            <div class="fstep-info">
+              <div class="fstep-title">AI understands you</div>
+              <div class="fstep-sub">Emotional pattern detection</div>
+            </div>
+          </div>
+          <div class="fstep" data-screen="s-content">
+            <div class="fstep-num">4</div>
+            <div class="fstep-info">
+              <div class="fstep-title">Healing content</div>
+              <div class="fstep-sub">Movies, music, books</div>
+            </div>
+          </div>
+          <div class="fstep" data-screen="s-room">
+            <div class="fstep-num">5</div>
+            <div class="fstep-info">
+              <div class="fstep-title">Find your people</div>
+              <div class="fstep-sub">Quiet shared experience</div>
+            </div>
+          </div>
+          <div class="fstep" data-screen="s-reflect">
+            <div class="fstep-num">6</div>
+            <div class="fstep-info">
+              <div class="fstep-title">Reflect &amp; grow</div>
+              <div class="fstep-sub">Track your recovery</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-card stats-card">
+        <div class="sc-label">Live now</div>
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-val">2.4k</div><div class="stat-lbl">In rooms</div></div>
+          <div class="stat"><div class="stat-val">94%</div><div class="stat-lbl">Feel better</div></div>
+          <div class="stat"><div class="stat-val">18k</div><div class="stat-lbl">Stories</div></div>
+          <div class="stat"><div class="stat-val">4.9</div><div class="stat-lbl">Rating</div></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- PHONE FRAME -->
+    <div class="phone-wrap" id="phone-wrap">
+
+      <!-- HAND GUIDE OVERLAY -->
+      <div class="hand-guide-overlay" id="hand-guide-overlay">
+        <div class="hg-step" id="hg-step-1">
+          <div class="hg-hand">
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+              <ellipse cx="22" cy="36" rx="14" ry="7" fill="rgba(167,139,250,0.12)"/>
+              <path d="M18 32V16a2 2 0 014 0v8M22 24V14a2 2 0 014 0v10M26 24V16a2 2 0 014 0v12M14 24V18a2 2 0 014 0v14c0 4 2 7 5 8" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 28c-1.5-.5-3 .5-3 2v2c0 4 3 8 11 8" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="18" cy="32" r="3" fill="rgba(167,139,250,0.25)" stroke="rgba(167,139,250,0.5)" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="hg-label">Tap to begin</div>
+        </div>
+        <div class="hg-step hidden" id="hg-step-2">
+          <div class="hg-hand hg-swipe">
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+              <path d="M10 22h24M26 14l8 8-8 8" stroke="rgba(167,139,250,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <ellipse cx="22" cy="38" rx="14" ry="5" fill="rgba(167,139,250,0.08)"/>
+            </svg>
+          </div>
+          <div class="hg-label">Swipe through screens</div>
+        </div>
+      </div>
+
+      <div class="phone-frame" id="phone-frame">
+        <!-- NOTCH — positioned inside phone-frame, JS will reposition for landscape -->
+        <div class="phone-notch" id="phone-notch">
+          <div class="notch-cam"></div>
+          <div class="notch-bar"></div>
+        </div>
+        <div class="phone-screen" id="phone-screen">
+
+          <!-- ═══ SCREEN: HOME ═══ -->
+          <div class="screen active" id="s-home">
+            <div class="home-bg-orb"></div>
+            <div class="home-content">
+              <div class="home-icon-wrap">
+                <div class="home-icon">
+                  <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+                    <circle cx="26" cy="26" r="26" fill="rgba(167,139,250,0.12)"/>
+                    <path d="M26 14C26 14 18 20 18 27C18 31.418 21.582 35 26 35C30.418 35 34 31.418 34 27C34 20 26 14 26 14Z" fill="rgba(167,139,250,0.6)" stroke="#a78bfa" stroke-width="1"/>
+                    <circle cx="26" cy="27" r="4" fill="#a78bfa"/>
+                    <path d="M22 22L26 18L30 22" stroke="rgba(167,139,250,0.4)" stroke-width="1" fill="none"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="greeting-time" id="greeting-time">Good evening</div>
+              <h2 class="home-title">How are you<br>feeling today?</h2>
+              <p class="home-sub">Your safe space. No judgment.<br>Just you, your feelings, and a path forward.</p>
+              <div class="home-btns">
+                <button class="home-btn-main" onclick="goToWrite()">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h8M2 12h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  Write your thoughts
+                </button>
+                <button class="home-btn-ghost" onclick="goToMood()">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><circle cx="5.5" cy="6.5" r="1" fill="currentColor"/><circle cx="10.5" cy="6.5" r="1" fill="currentColor"/><path d="M5.5 10c.7 1.5 4.5 1.5 5 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                  Choose a mood
+                </button>
+              </div>
+              <div class="home-trust">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1L7.5 4.5H11L8.25 6.75L9.5 10.5L6 8.25L2.5 10.5L3.75 6.75L1 4.5H4.5L6 1Z" fill="rgba(167,139,250,0.5)"/></svg>
+                Private &amp; anonymous · Zero ads · Always safe
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══ SCREEN: EMOTION INPUT ═══ -->
+          <div class="screen scrollable" id="s-input">
+            <div class="screen-header sticky-header">
+              <button class="back-btn" onclick="goScreen('s-home')">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4L6 9L11 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <span class="screen-title">How are you feeling?</span>
+              <div class="progress-dots">
+                <span class="pdot done"></span><span class="pdot done"></span><span class="pdot"></span><span class="pdot"></span><span class="pdot"></span>
+              </div>
+            </div>
+            <div class="screen-body">
+              <p class="section-label">Quick mood</p>
+              <div class="mood-chips" id="mood-chips">
+                <div class="mchip" onclick="pickMood(this,'lonely')">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="5" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M2 13c0-2.761 2.239-5 5-5s5 2.239 5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                  Lonely
+                </div>
+                <div class="mchip" onclick="pickMood(this,'anxious')">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v4l3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/></svg>
+                  Anxious
+                </div>
+                <div class="mchip" onclick="pickMood(this,'sad')">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><circle cx="5" cy="6" r="0.8" fill="currentColor"/><circle cx="9" cy="6" r="0.8" fill="currentColor"/><path d="M5 10c.5-1 3.5-1 4 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                  Sad
+                </div>
+                <div class="mchip" onclick="pickMood(this,'empty')">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 9h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                  Empty
+                </div>
+                <div class="mchip" onclick="pickMood(this,'frustrated')">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  Frustrated
+                </div>
+                <div class="mchip" onclick="pickMood(this,'lost')">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 2"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/></svg>
+                  Lost
+                </div>
+                <div class="mchip" onclick="pickMood(this,'heartbreak')">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 11.5S2 8 2 5a2.5 2.5 0 015-0c0 0 0 0 0 0a2.5 2.5 0 015 0c0 3-5 6.5-5 6.5z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 5.5L8 7H6L7 8.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+                  Heartbreak
+                </div>
+                <div class="mchip" onclick="pickMood(this,'numb')">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3" opacity="0.5"/><path d="M5 7h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                  Numb
+                </div>
+              </div>
+
+              <div class="or-line"><span>or write freely</span></div>
+
+              <textarea class="thought-area" id="thought-input" placeholder="Tell me what's on your mind… There's no right or wrong way to feel." oninput="updateChar(this)" maxlength="300"></textarea>
+              <div class="char-counter"><span id="char-n">0</span> / 300</div>
+
+              <div class="questions-block">
+                <p class="section-label">A few quick questions</p>
+                <div class="q-block">
+                  <div class="q-text">How long have you felt this way?</div>
+                  <div class="q-opts">
+                    <button class="qopt" onclick="pickQ(this)">Just today</button>
+                    <button class="qopt" onclick="pickQ(this)">A few days</button>
+                    <button class="qopt" onclick="pickQ(this)">Weeks or more</button>
+                  </div>
+                </div>
+                <div class="q-block">
+                  <div class="q-text">What do you need most right now?</div>
+                  <div class="q-opts">
+                    <button class="qopt" onclick="pickQ(this)">To be distracted</button>
+                    <button class="qopt" onclick="pickQ(this)">To feel understood</button>
+                    <button class="qopt" onclick="pickQ(this)">Human connection</button>
+                  </div>
+                </div>
+                <div class="q-block">
+                  <div class="q-text">Are you alone right now?</div>
+                  <div class="q-opts">
+                    <button class="qopt" onclick="pickQ(this)">Yes, completely</button>
+                    <button class="qopt" onclick="pickQ(this)">Physically but not emotionally</button>
+                    <button class="qopt" onclick="pickQ(this)">No</button>
+                  </div>
+                </div>
+              </div>
+
+              <button class="analyze-btn" onclick="analyzeEmotion()">
+                Understand my feelings
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- ═══ SCREEN: AI UNDERSTANDING ═══ -->
+          <div class="screen scrollable" id="s-ai">
+            <div class="screen-header sticky-header">
+              <button class="back-btn" onclick="goScreen('s-input')">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4L6 9L11 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <span class="screen-title">I hear you</span>
+              <div class="progress-dots">
+                <span class="pdot done"></span><span class="pdot done"></span><span class="pdot done"></span><span class="pdot"></span><span class="pdot"></span>
+              </div>
+            </div>
+            <div class="screen-body">
+              <div class="ai-orb-wrap">
+                <div class="ai-orb">
+                  <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18" stroke="rgba(45,212,191,0.4)" stroke-width="1.5"/>
+                    <circle cx="20" cy="20" r="12" fill="rgba(45,212,191,0.08)" stroke="rgba(45,212,191,0.3)" stroke-width="1"/>
+                    <circle cx="20" cy="20" r="6" fill="rgba(45,212,191,0.25)"/>
+                    <path d="M20 8v4M20 28v4M8 20h4M28 20h4" stroke="rgba(45,212,191,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="ai-bubble" id="ai-message">
+                "It sounds like you're carrying something heavy right now. That takes courage to admit — reaching out is the first step back."
+              </div>
+              <div class="emotion-tags" id="emotion-tags">
+                <span class="etag t-purple" style="animation-delay:.1s">Loneliness</span>
+                <span class="etag t-rose" style="animation-delay:.2s">Anxiety</span>
+                <span class="etag t-teal" style="animation-delay:.3s">Seeking warmth</span>
+                <span class="etag t-amber" style="animation-delay:.4s">Need for comfort</span>
+              </div>
+              <div class="intensity-wrap">
+                <div class="intensity-row"><span>Emotional intensity</span><span id="intensity-val">72%</span></div>
+                <div class="ibar"><div class="ibar-fill" id="ibar-fill" style="width:0%"></div></div>
+              </div>
+              <div class="ai-note">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="rgba(167,139,250,0.5)" stroke-width="1"/><path d="M7 5v4M7 10.5v.5" stroke="rgba(167,139,250,0.7)" stroke-width="1.2" stroke-linecap="round"/></svg>
+                This analysis is based on patterns in what you shared. You know yourself best.
+              </div>
+              <button class="analyze-btn" onclick="goScreen('s-content')">
+                Find healing content
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- ═══ SCREEN: CONTENT ═══ -->
+          <div class="screen scrollable" id="s-content">
+            <div class="screen-header sticky-header">
+              <button class="back-btn" onclick="goScreen('s-ai')">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4L6 9L11 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <span class="screen-title">Curated for you</span>
+              <div class="progress-dots">
+                <span class="pdot done"></span><span class="pdot done"></span><span class="pdot done"></span><span class="pdot done"></span><span class="pdot"></span>
+              </div>
+            </div>
+            <div class="screen-body">
+              <div class="content-tabs">
+                <button class="ctab active" onclick="switchTab('movies',this)">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="3" width="12" height="9" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M4 3V1.5M10 3V1.5M1 7h12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                  Movies
+                </button>
+                <button class="ctab" onclick="switchTab('music',this)">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="4.5" cy="10.5" r="2" stroke="currentColor" stroke-width="1.3"/><circle cx="9.5" cy="9" r="2" stroke="currentColor" stroke-width="1.3"/><path d="M6.5 10.5V3.5L11 2V9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Music
+                </button>
+                <button class="ctab" onclick="switchTab('books',this)">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h10v11H2zM5 2v11" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                  Books
+                </button>
+              </div>
+
+              <!-- MOVIES TAB — horizontal scroll poster cards -->
+              <div class="tab-panel show" id="tab-movies">
+                <div class="movies-scroll-wrap">
+                  <div class="movies-row">
+                    <div class="mcard" onclick="openVideo('HFTst_3Xtco','The Secret Life of Walter Mitty')">
+                      <div class="mcard-poster" style="background:linear-gradient(160deg,#1a1040 0%,#3b1f88 45%,#6d28d9 80%,#1a1040 100%);">
+                        <div class="mcard-poster-art">
+                          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="rgba(167,139,250,0.35)" stroke-width="1"/><path d="M12 36c4-8 8-14 12-18 4 4 8 10 12 18" stroke="rgba(167,139,250,0.6)" stroke-width="1.5" stroke-linecap="round"/><circle cx="24" cy="14" r="4" fill="rgba(167,139,250,0.4)"/></svg>
+                        </div>
+                        <div class="mcard-play-btn">
+                          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 2l9 5-9 5V2z" fill="white"/></svg>
+                          Trailer
+                        </div>
+                        <div class="mcard-platform netflix">
+                          <svg width="10" height="10" viewBox="0 0 14 14" fill="none"><rect width="14" height="14" rx="2" fill="#E50914"/><path d="M4 3l6 4-6 4V3z" fill="white"/></svg>
+                          Netflix
+                        </div>
+                      </div>
+                      <div class="mcard-info">
+                        <div class="mcard-title">Walter Mitty</div>
+                        <div class="mcard-meta">2013 · Adventure</div>
+                        <div class="mcard-why">New beginnings</div>
+                      </div>
+                    </div>
+
+                    <div class="mcard" onclick="openVideo('ByXuk9QqQkk','Spirited Away — Trailer')">
+                      <div class="mcard-poster" style="background:linear-gradient(160deg,#0d2d1a 0%,#1a5c38 45%,#15803d 80%,#0d2d1a 100%);">
+                        <div class="mcard-poster-art">
+                          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M24 8C16 8 10 14 10 22s6 14 14 14 14-6 14-14-6-14-14-14z" stroke="rgba(45,212,191,0.45)" stroke-width="1"/><path d="M16 20c2-4 6-6 8-6s6 2 8 6" stroke="rgba(45,212,191,0.6)" stroke-width="1.5" stroke-linecap="round"/><circle cx="24" cy="28" r="5" fill="rgba(45,212,191,0.25)"/></svg>
+                        </div>
+                        <div class="mcard-play-btn">
+                          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 2l9 5-9 5V2z" fill="white"/></svg>
+                          Trailer
+                        </div>
+                        <div class="mcard-platform disney">
+                          <svg width="10" height="10" viewBox="0 0 14 14" fill="none"><rect width="14" height="14" rx="2" fill="#1a6bd1"/><path d="M4 3l6 4-6 4V3z" fill="white"/></svg>
+                          Disney+
+                        </div>
+                      </div>
+                      <div class="mcard-info">
+                        <div class="mcard-title">Spirited Away</div>
+                        <div class="mcard-meta">2001 · Animation</div>
+                        <div class="mcard-why">Finding yourself</div>
+                      </div>
+                    </div>
+
+                    <div class="mcard" onclick="openVideo('YykjpeuMNEk','Her — Official Trailer')">
+                      <div class="mcard-poster" style="background:linear-gradient(160deg,#2d1224 0%,#7c1a4a 45%,#be185d 70%,#2d1224 100%);">
+                        <div class="mcard-poster-art">
+                          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M24 38S10 30 10 20a7 7 0 0114 0 7 7 0 0114 0c0 10-14 18-14 18z" stroke="rgba(251,113,133,0.5)" stroke-width="1.5" fill="rgba(251,113,133,0.1)"/></svg>
+                        </div>
+                        <div class="mcard-play-btn">
+                          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 2l9 5-9 5V2z" fill="white"/></svg>
+                          Trailer
+                        </div>
+                        <div class="mcard-platform prime">
+                          <svg width="10" height="10" viewBox="0 0 14 14" fill="none"><rect width="14" height="14" rx="2" fill="#00A8E0"/><path d="M4 3l6 4-6 4V3z" fill="white"/></svg>
+                          Prime
+                        </div>
+                      </div>
+                      <div class="mcard-info">
+                        <div class="mcard-title">Her</div>
+                        <div class="mcard-meta">2013 · Drama</div>
+                        <div class="mcard-why">Letting go</div>
+                      </div>
+                    </div>
+
+                    <div class="mcard" onclick="openVideo('sGbxmsDFVnE','Good Will Hunting — Trailer')">
+                      <div class="mcard-poster" style="background:linear-gradient(160deg,#0f1a2e 0%,#1e3a5f 45%,#1d4ed8 80%,#0f1a2e 100%);">
+                        <div class="mcard-poster-art">
+                          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="18" r="8" stroke="rgba(96,165,250,0.5)" stroke-width="1.5"/><path d="M10 38c0-6 6-11 14-11s14 5 14 11" stroke="rgba(96,165,250,0.5)" stroke-width="1.5" stroke-linecap="round"/><path d="M20 22l4 4 8-8" stroke="rgba(96,165,250,0.7)" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        </div>
+                        <div class="mcard-play-btn">
+                          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 2l9 5-9 5V2z" fill="white"/></svg>
+                          Trailer
+                        </div>
+                        <div class="mcard-platform netflix">
+                          <svg width="10" height="10" viewBox="0 0 14 14" fill="none"><rect width="14" height="14" rx="2" fill="#E50914"/><path d="M4 3l6 4-6 4V3z" fill="white"/></svg>
+                          Netflix
+                        </div>
+                      </div>
+                      <div class="mcard-info">
+                        <div class="mcard-title">Good Will Hunting</div>
+                        <div class="mcard-meta">1997 · Drama</div>
+                        <div class="mcard-why">Healing wounds</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="together-cta">
+                  <div class="together-glow"></div>
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="7" cy="8" r="3" stroke="rgba(167,139,250,0.8)" stroke-width="1.3"/><circle cx="13" cy="8" r="3" stroke="rgba(45,212,191,0.8)" stroke-width="1.3"/><path d="M1 18c0-3 2.686-5 6-5M19 18c0-3-2.686-5-6-5M10 13c1.5 0 3 .5 4 1.5" stroke="rgba(167,139,250,0.5)" stroke-width="1.3" stroke-linecap="round"/></svg>
+                  <div class="together-text">
+                    <div class="together-title">Watch with someone</div>
+                    <div class="together-sub">2 people nearby feel similarly right now</div>
+                  </div>
+                  <button class="together-btn" onclick="goScreen('s-room')">Join →</button>
+                </div>
+              </div>
+
+              <!-- MUSIC TAB -->
+              <div class="tab-panel" id="tab-music">
+                <div class="music-player" id="music-player">
+                  <div class="mp-art" id="mp-art">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="rgba(29,185,84,0.3)" stroke-width="1.5"/><circle cx="24" cy="24" r="12" fill="rgba(29,185,84,0.1)" stroke="rgba(29,185,84,0.4)" stroke-width="1"/><circle cx="24" cy="24" r="4" fill="rgba(29,185,84,0.5)"/><path d="M24 8v4M24 36v4M8 24h4M36 24h4" stroke="rgba(29,185,84,0.3)" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </div>
+                  <div class="mp-title" id="mp-title">Quiet Healing</div>
+                  <div class="mp-artist" id="mp-artist">ReFeel Curated · Playlist</div>
+                  <div class="mp-platform">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" fill="#1DB954"/><path d="M4 5.5c2-1 4.5-.5 5.5.5M3.5 7.5c2.5-1.5 5.5-.5 7 1M4 9.5c2-1 4-.5 5.5.5" stroke="white" stroke-width="1" stroke-linecap="round"/></svg>
+                    Spotify
+                    <span class="mp-plat-sub">· Also on Apple Music</span>
+                  </div>
+                  <div class="mp-bars">
+                    <div class="mp-bar" style="--h:40%"></div>
+                    <div class="mp-bar" style="--h:70%"></div>
+                    <div class="mp-bar" style="--h:55%"></div>
+                    <div class="mp-bar" style="--h:85%"></div>
+                    <div class="mp-bar" style="--h:45%"></div>
+                    <div class="mp-bar" style="--h:65%"></div>
+                    <div class="mp-bar" style="--h:50%"></div>
+                    <div class="mp-bar" style="--h:75%"></div>
+                    <div class="mp-bar" style="--h:60%"></div>
+                    <div class="mp-bar" style="--h:80%"></div>
+                    <div class="mp-bar" style="--h:55%"></div>
+                    <div class="mp-bar" style="--h:70%"></div>
+                  </div>
+                  <div class="mp-progress-wrap">
+                    <span class="mp-time" id="mp-elapsed">0:00</span>
+                    <div class="mp-track" onclick="seekMusic(event)">
+                      <div class="mp-fill" id="mp-fill"></div>
+                      <div class="mp-thumb" id="mp-thumb"></div>
+                    </div>
+                    <span class="mp-time">3:42</span>
+                  </div>
+                  <div class="mp-controls">
+                    <button class="mpc-btn" onclick="prevTrack()">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 5v10M16 10L8 5v10l8-5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="mpc-play" id="mpc-play" onclick="togglePlay()">
+                      <svg id="play-icon" width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M7 4l12 7-12 7V4z" fill="currentColor"/></svg>
+                      <svg id="pause-icon" width="22" height="22" viewBox="0 0 22 22" fill="none" style="display:none"><path d="M6 4h3v14H6zM13 4h3v14h-3z" fill="currentColor"/></svg>
+                    </button>
+                    <button class="mpc-btn" onclick="nextTrack()">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M16 5v10M4 10l8-5v10L4 10z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="music-list">
+                  <div class="mtrack active" onclick="selectTrack(this,'Quiet Healing','ReFeel Curated','3:42')">
+                    <div class="mtrack-num">1</div>
+                    <div class="mtrack-info">
+                      <div class="mtrack-title">Quiet Healing</div>
+                      <div class="mtrack-artist">ReFeel Curated</div>
+                    </div>
+                    <div class="mtrack-dur">3:42</div>
+                  </div>
+                  <div class="mtrack" onclick="selectTrack(this,'Solitude & Stars','Indie Folk Radio','4:18')">
+                    <div class="mtrack-num">2</div>
+                    <div class="mtrack-info">
+                      <div class="mtrack-title">Solitude &amp; Stars</div>
+                      <div class="mtrack-artist">Indie Folk Radio</div>
+                    </div>
+                    <div class="mtrack-dur">4:18</div>
+                  </div>
+                  <div class="mtrack" onclick="selectTrack(this,'Coming Home','Lo-fi Beats','3:55')">
+                    <div class="mtrack-num">3</div>
+                    <div class="mtrack-info">
+                      <div class="mtrack-title">Coming Home</div>
+                      <div class="mtrack-artist">Lo-fi Beats</div>
+                    </div>
+                    <div class="mtrack-dur">3:55</div>
+                  </div>
+                  <div class="mtrack" onclick="selectTrack(this,'Light After Dark','Ambient Healing','5:10')">
+                    <div class="mtrack-num">4</div>
+                    <div class="mtrack-info">
+                      <div class="mtrack-title">Light After Dark</div>
+                      <div class="mtrack-artist">Ambient Healing</div>
+                    </div>
+                    <div class="mtrack-dur">5:10</div>
+                  </div>
+                </div>
+                <div class="plat-row-label">Also available on</div>
+                <div class="plat-row">
+                  <div class="plat-pill" style="color:#1DB954;border-color:rgba(29,185,84,0.2);">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="6" fill="#1DB954"/><path d="M3 4.5c1.5-.8 3.5-.4 4.5.5M2.8 6.2c2-1.2 4.5-.4 5.7.8M3 8c1.5-.8 3.2-.4 4.5.4" stroke="white" stroke-width=".8" stroke-linecap="round"/></svg>
+                    Spotify
+                  </div>
+                  <div class="plat-pill" style="color:#fc3c44;border-color:rgba(252,60,68,0.2);">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="6" fill="#fc3c44"/><path d="M4 3l5 3-5 3V3z" fill="white"/></svg>
+                    Apple Music
+                  </div>
+                  <div class="plat-pill" style="color:#ff6600;border-color:rgba(255,102,0,0.2);">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="6" fill="#f50"/><path d="M3 4c1-2 5-2 6 0s0 4-3 5C3 8 2 6 3 4z" fill="white" opacity=".8"/></svg>
+                    SoundCloud
+                  </div>
+                </div>
+              </div>
+
+              <!-- BOOKS TAB -->
+              <div class="tab-panel" id="tab-books">
+                <div class="book-reader">
+                  <div class="book-cover">
+                    <div class="book-spine"></div>
+                    <div class="book-front">
+                      <div class="book-title-display">The<br>Alchemist</div>
+                      <div class="book-author-display">Paulo Coelho</div>
+                      <svg class="book-deco" width="60" height="60" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="20" stroke="rgba(251,191,36,0.4)" stroke-width="1" stroke-dasharray="3 3"/><circle cx="30" cy="30" r="12" stroke="rgba(251,191,36,0.3)" stroke-width="1"/><path d="M30 18l3 9h9l-7.3 5.3 2.8 8.7L30 36l-7.5 5 2.8-8.7L18 27h9z" fill="rgba(251,191,36,0.3)" stroke="rgba(251,191,36,0.5)" stroke-width="1"/></svg>
+                    </div>
+                  </div>
+                  <div class="book-pages">
+                    <div class="bpage" id="bpage-1">
+                      <div class="bpage-num">Page 1</div>
+                      <p class="bpage-text">"It's the possibility of having a dream come true that makes life interesting," the old merchant said.</p>
+                      <p class="bpage-text">Santiago had been watching the same sheep for nearly a year now. He knew each one by name, by habit, by the way they walked toward water. The flock moved like a single creature beneath the Andalusian sky.</p>
+                      <p class="bpage-text">But last night, he had dreamed of treasure again. A child had told him where to find it — beneath the pyramids of Egypt — and the dream had returned twice now. He knew what the gypsies said about recurring dreams.</p>
+                    </div>
+                    <div class="bpage hidden" id="bpage-2">
+                      <div class="bpage-num">Page 2</div>
+                      <p class="bpage-text">"When you want something, all the universe conspires in helping you achieve it."</p>
+                      <p class="bpage-text">He had met the old man on a bench at the plaza — a strange white-haired figure who claimed to be a king. Most people, Santiago thought, would have walked away. But something in the old man's eyes held him still.</p>
+                      <p class="bpage-text">"And what is the Personal Legend?" Santiago asked.</p>
+                      <p class="bpage-text">"It is what you have always wanted to accomplish. Everyone, when they are young, knows what their Personal Legend is. At that point in their lives, everything is clear and everything is possible. They are not afraid to dream."</p>
+                    </div>
+                    <div class="bpage-nav">
+                      <button class="bpage-btn" id="bprev" onclick="bookPage(-1)" disabled>
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 3L5 7l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        Prev
+                      </button>
+                      <span class="bpage-indicator" id="bpage-indicator">1 / 2</span>
+                      <button class="bpage-btn" id="bnext" onclick="bookPage(1)">
+                        Next
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="plat-row" style="margin-top:12px;">
+                  <div class="plat-pill" style="color:#f4a333;border-color:rgba(244,163,51,0.2);">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="6" fill="#f4a333"/><path d="M3 4h6M3 6h4M3 8h5" stroke="white" stroke-width=".9" stroke-linecap="round"/></svg>
+                    Audible
+                  </div>
+                  <div class="plat-pill" style="color:#346dcc;border-color:rgba(52,109,204,0.2);">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="6" fill="#346dcc"/><path d="M3 4h6M3 6h4M3 8h5" stroke="white" stroke-width=".9" stroke-linecap="round"/></svg>
+                    Kindle
+                  </div>
+                  <div class="plat-pill" style="color:#e3231b;border-color:rgba(227,35,27,0.2);">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="6" fill="#e3231b"/><path d="M3 4h6M3 6h4M3 8h5" stroke="white" stroke-width=".9" stroke-linecap="round"/></svg>
+                    Scribd
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══ SCREEN: ROOM ═══ -->
+          <div class="screen scrollable" id="s-room">
+            <div class="screen-header sticky-header">
+              <button class="back-btn" onclick="rotatePhonePortrait();goScreen('s-content')">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4L6 9L11 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div>
+                <div class="screen-title">Quiet Room #247</div>
+              </div>
+              <div class="live-badge">
+                <span class="live-dot"></span>Live
+              </div>
+            </div>
+            <div class="screen-body" style="padding-top:8px;">
+              <div class="room-people">
+                <div class="rp-avatars">
+                  <div class="rp-av" style="background:rgba(167,139,250,0.2);border-color:rgba(167,139,250,0.4);">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="rgba(167,139,250,0.8)" stroke-width="1.3"/><path d="M2 14c0-3 2.686-5 6-5s6 2 6 5" stroke="rgba(167,139,250,0.8)" stroke-width="1.3" stroke-linecap="round"/></svg>
+                  </div>
+                  <div class="rp-av" style="background:rgba(45,212,191,0.2);border-color:rgba(45,212,191,0.4);">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="rgba(45,212,191,0.8)" stroke-width="1.3"/><path d="M2 14c0-3 2.686-5 6-5s6 2 6 5" stroke="rgba(45,212,191,0.8)" stroke-width="1.3" stroke-linecap="round"/></svg>
+                  </div>
+                  <div class="rp-av" style="background:rgba(251,191,36,0.2);border-color:rgba(251,191,36,0.4);">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="rgba(251,191,36,0.8)" stroke-width="1.3"/><path d="M2 14c0-3 2.686-5 6-5s6 2 6 5" stroke="rgba(251,191,36,0.8)" stroke-width="1.3" stroke-linecap="round"/></svg>
+                  </div>
+                </div>
+                <div class="rp-status">3 people feeling similarly · Anonymous &amp; safe</div>
+              </div>
+
+              <!-- VIDEO BLOCK: beautiful static now-playing + YouTube link -->
+              <div class="video-block">
+                <div class="video-inner" id="video-inner">
+                  <div class="video-placeholder" id="video-placeholder" onclick="playRoomVideo()">
+                    <div class="vp-thumb">
+                      <svg width="50" height="50" viewBox="0 0 50 50" fill="none"><circle cx="25" cy="25" r="24" stroke="rgba(167,139,250,0.3)" stroke-width="1"/><circle cx="25" cy="25" r="18" fill="rgba(167,139,250,0.06)"/><path d="M20 17l16 8-16 8V17z" fill="rgba(167,139,250,0.7)"/></svg>
+                    </div>
+                    <div class="vp-title">Calming Nature Sounds<br><span>4K Peaceful Forest · 3hr</span></div>
+                    <div class="vp-tap-hint">Tap to enter watch mode</div>
+                  </div>
+                  <!-- Now-playing view (no iframe needed) -->
+                  <div class="now-playing-view hidden" id="now-playing-view">
+                    <div class="npv-bg"></div>
+                    <div class="npv-content">
+                      <div class="npv-waveform">
+                        <div class="npv-bar" style="--h:55%"></div>
+                        <div class="npv-bar" style="--h:80%"></div>
+                        <div class="npv-bar" style="--h:45%"></div>
+                        <div class="npv-bar" style="--h:90%"></div>
+                        <div class="npv-bar" style="--h:60%"></div>
+                        <div class="npv-bar" style="--h:75%"></div>
+                        <div class="npv-bar" style="--h:50%"></div>
+                        <div class="npv-bar" style="--h:85%"></div>
+                        <div class="npv-bar" style="--h:40%"></div>
+                        <div class="npv-bar" style="--h:70%"></div>
+                      </div>
+                      <div class="npv-title">Calming Nature Sounds</div>
+                      <div class="npv-sub">🌲 Peaceful Forest · 4K · 3 hours</div>
+                      <a class="npv-yt-link" href="https://www.youtube.com/watch?v=jfKfPfyJRdk" target="_blank">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect width="14" height="14" rx="2" fill="#FF0000"/><path d="M4.5 3l6 4-6 4V3z" fill="white"/></svg>
+                        Open on YouTube
+                      </a>
+                    </div>
+                    <button class="npv-exit" onclick="exitNowPlaying()">
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="reactions-row">
+                <button class="react-btn" onclick="doReact(this,'❤️')">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 15S3 11 3 6.5A3.5 3.5 0 019 4.5 3.5 3.5 0 0115 6.5C15 11 9 15 9 15z" stroke="rgba(251,113,133,0.8)" stroke-width="1.5" fill="rgba(251,113,133,0.15)"/></svg>
+                </button>
+                <button class="react-btn" onclick="doReact(this,'cry')">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="rgba(167,139,250,0.8)" stroke-width="1.5"/><circle cx="6.5" cy="7.5" r="1" fill="rgba(167,139,250,0.7)"/><circle cx="11.5" cy="7.5" r="1" fill="rgba(167,139,250,0.7)"/><path d="M6.5 12c.8-1.5 4-1.5 5 0" stroke="rgba(167,139,250,0.8)" stroke-width="1.3" stroke-linecap="round"/><path d="M6.5 9.5l-.5 1.5M11.5 9.5l.5 1.5" stroke="rgba(167,139,250,0.5)" stroke-width="1" stroke-linecap="round"/></svg>
+                </button>
+                <button class="react-btn" onclick="doReact(this,'moon')">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M14 9.5A6 6 0 017 3a6 6 0 000 12 6 6 0 007-5.5z" stroke="rgba(251,191,36,0.8)" stroke-width="1.5" fill="rgba(251,191,36,0.1)"/></svg>
+                </button>
+                <button class="react-btn" onclick="doReact(this,'spark')">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l1.5 4.5H15l-3.75 2.75 1.5 4.75L9 11.25 5.25 14l1.5-4.75L3 6.5h4.5L9 2z" stroke="rgba(45,212,191,0.8)" stroke-width="1.3" fill="rgba(45,212,191,0.1)"/></svg>
+                </button>
+                <button class="react-btn" onclick="doReact(this,'hug')">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="6" r="3" stroke="rgba(167,139,250,0.7)" stroke-width="1.3"/><path d="M3 17c0-4 2.686-6 6-6s6 2 6 6" stroke="rgba(167,139,250,0.7)" stroke-width="1.3" stroke-linecap="round"/><path d="M1.5 8c1-3 3.5-1 3.5 1M16.5 8c-1-3-3.5-1-3.5 1" stroke="rgba(167,139,250,0.4)" stroke-width="1.2" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+              <div class="room-chat" id="room-chat">
+                <div class="cmsg">
+                  <div class="cmsg-name">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="5" fill="rgba(45,212,191,0.3)"/></svg>
+                    🌿 Anon
+                  </div>
+                  <div class="cmsg-text">This feels so calming...</div>
+                </div>
+                <div class="cmsg">
+                  <div class="cmsg-name">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="5" fill="rgba(251,191,36,0.3)"/></svg>
+                    ⭐ Anon
+                  </div>
+                  <div class="cmsg-text">Needed this tonight. Thank you.</div>
+                </div>
+              </div>
+              <div class="chat-input-row">
+                <input class="chat-input" id="chat-input" placeholder="Share a quiet thought…" onkeydown="if(event.key==='Enter')sendChat()">
+                <button class="chat-send" onclick="sendChat()">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <button class="analyze-btn" style="margin-top:12px;" onclick="goScreen('s-reflect')">
+                End session
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- ═══ SCREEN: SUBSCRIPTION ═══ -->
+          <div class="screen scrollable" id="s-sub">
+            <div class="screen-header sticky-header">
+              <button class="back-btn" onclick="goScreen('s-home')">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4L6 9L11 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <span class="screen-title">Choose your plan</span>
+            </div>
+            <div class="screen-body">
+              <div class="sub-hero">
+                <div class="sub-title">One subscription.<br>All platforms.</div>
+                <div class="sub-sub">Link what you already have. Pay only for ReFeel.</div>
+              </div>
+              <div class="plan-list">
+                <div class="plan">
+                  <div class="plan-name">Free</div>
+                  <div class="plan-price">$0<span>/mo</span></div>
+                  <ul class="plan-feats">
+                    <li>3 check-ins per month</li>
+                    <li>AI mood analysis</li>
+                    <li>YouTube room access</li>
+                    <li>Basic content</li>
+                  </ul>
+                  <button class="plan-btn-ghost">Get started</button>
+                </div>
+                <div class="plan plan-featured">
+                  <div class="plan-badge">Most popular</div>
+                  <div class="plan-name">Comfort</div>
+                  <div class="plan-price">$7.99<span>/mo</span></div>
+                  <ul class="plan-feats">
+                    <li>Unlimited check-ins</li>
+                    <li>All platforms linked</li>
+                    <li>Private rooms (4 people)</li>
+                    <li>Music &amp; book recs</li>
+                    <li>Mood history &amp; insights</li>
+                    <li>Zero ads, always</li>
+                  </ul>
+                  <button class="plan-btn-main">Start free trial</button>
+                </div>
+                <div class="plan">
+                  <div class="plan-name">Deep</div>
+                  <div class="plan-price">$14.99<span>/mo</span></div>
+                  <ul class="plan-feats">
+                    <li>Everything in Comfort</li>
+                    <li>1-on-1 guided sessions</li>
+                    <li>Therapist match</li>
+                    <li>Family sharing (4)</li>
+                    <li>Priority matching</li>
+                  </ul>
+                  <button class="plan-btn-ghost">Start free trial</button>
+                </div>
+              </div>
+              <div class="platforms-grid-label">Platforms you can link</div>
+              <div class="platforms-grid">
+                <div class="pg-item" style="color:#E50914;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect width="16" height="16" rx="3" fill="#E50914"/><path d="M5 4l7 4-7 4V4z" fill="white"/></svg>Netflix</div>
+                <div class="pg-item" style="color:#00A8E0;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect width="16" height="16" rx="3" fill="#00A8E0"/><path d="M5 4l7 4-7 4V4z" fill="white"/></svg>Prime</div>
+                <div class="pg-item" style="color:#1a6bd1;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect width="16" height="16" rx="3" fill="#1a6bd1"/><path d="M5 4l7 4-7 4V4z" fill="white"/></svg>Disney+</div>
+                <div class="pg-item" style="color:#f90;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect width="16" height="16" rx="3" fill="#f90"/><path d="M5 4l7 4-7 4V4z" fill="white"/></svg>YouTube</div>
+                <div class="pg-item" style="color:#1DB954;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#1DB954"/><path d="M4 5.5c2.5-1 5-.5 7 .5M3.5 8c3-1.5 6.5-.5 8.5 1M4 10.5c2-1 4.5-.5 6.5.5" stroke="white" stroke-width="1" stroke-linecap="round"/></svg>Spotify</div>
+                <div class="pg-item" style="color:#fc3c44;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#fc3c44"/><path d="M5 4l7 4-7 4V4z" fill="white"/></svg>Apple Music</div>
+                <div class="pg-item" style="color:#f4a333;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#f4a333"/><path d="M4 5h8M4 8h6M4 11h7" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>Audible</div>
+                <div class="pg-item" style="color:#e3231b;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#e3231b"/><path d="M4 5h8M4 8h6M4 11h7" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>Scribd</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══ SCREEN: REFLECTION ═══ -->
+          <div class="screen scrollable" id="s-reflect">
+            <div class="screen-header sticky-header">
+              <button class="back-btn" onclick="goScreen('s-room')">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4L6 9L11 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <span class="screen-title">How do you feel now?</span>
+            </div>
+            <div class="screen-body">
+              <div class="reflect-header">
+                <div class="reflect-orb">
+                  <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" stroke="rgba(45,212,191,0.3)" stroke-width="1.5"/><path d="M22 10c-5 3-8 8-8 12 0 4.418 3.582 8 8 8s8-3.582 8-8c0-4-3-9-8-12z" fill="rgba(45,212,191,0.12)" stroke="rgba(45,212,191,0.4)" stroke-width="1"/><circle cx="22" cy="22" r="4" fill="rgba(45,212,191,0.4)"/></svg>
+                </div>
+                <div class="reflect-title">You made it through</div>
+                <div class="reflect-sub">Every moment you take for yourself matters.</div>
+              </div>
+              <div class="mood-scale">
+                <button class="mscale" onclick="pickScale(this)"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.5" opacity=".5"/><circle cx="10" cy="12" r="1.5" fill="currentColor" opacity=".6"/><circle cx="18" cy="12" r="1.5" fill="currentColor" opacity=".6"/><path d="M10 19c1-2 7-2 8 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                <button class="mscale" onclick="pickScale(this)"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.5" opacity=".6"/><circle cx="10" cy="12" r="1.5" fill="currentColor" opacity=".7"/><circle cx="18" cy="12" r="1.5" fill="currentColor" opacity=".7"/><path d="M10 18c1-1.5 7-1.5 8 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                <button class="mscale" onclick="pickScale(this)"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="12" r="1.5" fill="currentColor"/><circle cx="18" cy="12" r="1.5" fill="currentColor"/><path d="M10 18h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                <button class="mscale sel" onclick="pickScale(this)"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="12" r="1.5" fill="currentColor"/><circle cx="18" cy="12" r="1.5" fill="currentColor"/><path d="M10 17c1 2 7 2 8 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                <button class="mscale" onclick="pickScale(this)"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="12" r="1.5" fill="currentColor"/><circle cx="18" cy="12" r="1.5" fill="currentColor"/><path d="M9 17c1.5 3 8.5 3 10 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              </div>
+              <textarea class="reflect-textarea" placeholder="Anything you want to remember from tonight? (optional)"></textarea>
+              <div class="mood-history-card">
+                <div class="mh-label">Your week</div>
+                <div class="mh-chart">
+                  <div class="mhb" style="--h:30%"><span class="mhb-day">M</span></div>
+                  <div class="mhb" style="--h:50%"><span class="mhb-day">T</span></div>
+                  <div class="mhb" style="--h:40%"><span class="mhb-day">W</span></div>
+                  <div class="mhb" style="--h:62%"><span class="mhb-day">T</span></div>
+                  <div class="mhb" style="--h:45%"><span class="mhb-day">F</span></div>
+                  <div class="mhb" style="--h:55%"><span class="mhb-day">S</span></div>
+                  <div class="mhb today" style="--h:70%"><span class="mhb-day">S</span></div>
+                </div>
+              </div>
+              <button class="analyze-btn" onclick="goScreen('s-home')">
+                Save &amp; finish
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l4 4 6-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="skip-btn" onclick="goScreen('s-home')">Skip for now</button>
+            </div>
+          </div>
+
+          <!-- PHONE BOTTOM NAV -->
+          <nav class="phone-nav">
+            <button class="pnav" id="pnav-home" onclick="goScreen('s-home');setNav('pnav-home')">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 9l7-6 7 6v9H13v-5H7v5H3V9z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <span>Home</span>
+            </button>
+            <button class="pnav" id="pnav-explore" onclick="goScreen('s-content');setNav('pnav-explore')">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M13.5 6.5l-3 7-2-4-4 2 7-5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+              <span>Explore</span>
+            </button>
+            <button class="pnav" id="pnav-room" onclick="goScreen('s-room');setNav('pnav-room')">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M17 12c0 2.761-3.134 5-7 5S3 14.761 3 12c0-2.209 1.791-4.209 4.5-4.8M10 3c2.209 0 4 1.791 4 4s-1.791 4-4 4-4-1.791-4-4 1.791-4 4-4z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span>Room</span>
+            </button>
+            <button class="pnav" id="pnav-sub" onclick="goScreen('s-sub');setNav('pnav-sub')">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.4 5.5H18l-4.4 3.5 1.6 5.5L10 13.5 4.8 16.5l1.6-5.5L2 7.5h5.6L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <span>Plans</span>
+            </button>
+          </nav>
+
+        </div><!-- /phone-screen -->
+      </div><!-- /phone-frame -->
+
+      <!-- PHONE GUIDE TOOLTIP -->
+      <div class="phone-guide" id="phone-guide">
+        <div class="pg-arrow"></div>
+        <div class="pg-text" id="pg-text">Tap anywhere to start your journey</div>
+      </div>
+
+      <!-- LANDSCAPE CHAT PANEL (sibling to phone-frame, shown alongside) -->
+      <div class="landscape-chat-overlay" id="landscape-chat-overlay">
+        <div class="lc-header">
+          <div class="lc-room-title">
+            <span class="live-dot"></span>
+            Quiet Room #247 · 3 watching
+          </div>
+          <button class="lc-close" onclick="rotatePhonePortrait()">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Exit
+          </button>
+        </div>
+        <div class="lc-msgs" id="landscape-chat-msgs">
+          <div class="lc-msg"><span class="lc-name lc-teal">🌿 Anon:</span> This feels so calming...</div>
+          <div class="lc-msg"><span class="lc-name lc-amber">⭐ Anon:</span> Needed this tonight. Thank you.</div>
+        </div>
+        <div class="lc-input-wrap">
+          <input class="lc-input" id="landscape-chat-input" placeholder="Share a quiet thought…" onkeydown="if(event.key==='Enter')sendLandscapeChat()">
+          <button class="lc-send" onclick="sendLandscapeChat()">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /phone-wrap -->
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="sidebar right-sidebar" id="right-sidebar">
+      <div class="sidebar-card">
+        <div class="sc-label">Design intent</div>
+        <div class="design-notes">
+          <div class="dnote">
+            <div class="dnote-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="5" r="3" stroke="rgba(167,139,250,0.7)" stroke-width="1.2"/><path d="M1 14c0-3 2.686-5 6-5s6 2 6 5" stroke="rgba(167,139,250,0.7)" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+            <div><b>Cosmic darkness</b> signals safety and depth — the feeling of space where lost things drift until found</div>
+          </div>
+          <div class="dnote">
+            <div class="dnote-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="5" cy="8" r="2.5" stroke="rgba(45,212,191,0.7)" stroke-width="1.2"/><circle cx="9" cy="8" r="2.5" stroke="rgba(45,212,191,0.7)" stroke-width="1.2"/></svg></div>
+            <div><b>Reactions only</b> in rooms removes social pressure — presence without performance</div>
+          </div>
+          <div class="dnote">
+            <div class="dnote-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="rgba(251,191,36,0.7)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><b>Rule-based emotion</b> logic — no AI backend required for prototype demo</div>
+          </div>
+          <div class="dnote">
+            <div class="dnote-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="3" width="10" height="8" rx="1.5" stroke="rgba(251,113,133,0.7)" stroke-width="1.2"/><path d="M5 3V1.5M9 3V1.5" stroke="rgba(251,113,133,0.4)" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+            <div><b>Platform logos</b> signal familiarity — link what you already pay for</div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sc-label">Real voices</div>
+        <div class="testimonials">
+          <div class="testi">
+            <div class="testi-stars"><svg width="60" height="10" viewBox="0 0 60 10" fill="none"><path d="M5 1l1.2 3.5H10L7 6.5l1 3L5 8 2 9.5l1-3L0 4.5h3.8L5 1z" fill="rgba(251,191,36,0.7)"/><path d="M17 1l1.2 3.5H22l-3 2 1 3L17 8l-3 1.5 1-3L12 4.5h3.8L17 1z" fill="rgba(251,191,36,0.7)"/><path d="M29 1l1.2 3.5H34l-3 2 1 3L29 8l-3 1.5 1-3L24 4.5h3.8L29 1z" fill="rgba(251,191,36,0.7)"/><path d="M41 1l1.2 3.5H46l-3 2 1 3L41 8l-3 1.5 1-3L36 4.5h3.8L41 1z" fill="rgba(251,191,36,0.7)"/><path d="M53 1l1.2 3.5H58l-3 2 1 3L53 8l-3 1.5 1-3L48 4.5h3.8L53 1z" fill="rgba(251,191,36,0.7)"/></svg></div>
+            <div class="testi-text">"I moved cities 3 months ago and felt so alone. ReFeel helped me find someone going through exactly the same thing."</div>
+            <div class="testi-author">— Maya, 22, college student</div>
+          </div>
+          <div class="testi">
+            <div class="testi-stars"><svg width="60" height="10" viewBox="0 0 60 10" fill="none"><path d="M5 1l1.2 3.5H10L7 6.5l1 3L5 8 2 9.5l1-3L0 4.5h3.8L5 1z" fill="rgba(251,191,36,0.7)"/><path d="M17 1l1.2 3.5H22l-3 2 1 3L17 8l-3 1.5 1-3L12 4.5h3.8L17 1z" fill="rgba(251,191,36,0.7)"/><path d="M29 1l1.2 3.5H34l-3 2 1 3L29 8l-3 1.5 1-3L24 4.5h3.8L29 1z" fill="rgba(251,191,36,0.7)"/><path d="M41 1l1.2 3.5H46l-3 2 1 3L41 8l-3 1.5 1-3L36 4.5h3.8L41 1z" fill="rgba(251,191,36,0.7)"/><path d="M53 1l1.2 3.5H58l-3 2 1 3L53 8l-3 1.5 1-3L48 4.5h3.8L53 1z" fill="rgba(251,191,36,0.5)"/></svg></div>
+            <div class="testi-text">"The quiet rooms changed everything. No pressure to talk, just presence. I cried and felt better."</div>
+            <div class="testi-author">— Arjun, 24, developer</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div><!-- /main-layout -->
+
+  <!-- FEATURES -->
+  <section class="features-section" id="features-section">
+    <div class="features-header">
+      <h2>Everything you need to<br><em>find your way back</em></h2>
+      <p>Designed for moments when you feel lost. Built to help you feel found.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat">
+        <div class="feat-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="10" stroke="rgba(167,139,250,0.5)" stroke-width="1.5"/><path d="M10 14c0-2.209 1.791-4 4-4s4 1.791 4 4" stroke="rgba(167,139,250,0.8)" stroke-width="1.5" stroke-linecap="round"/><circle cx="14" cy="16" r="2" fill="rgba(167,139,250,0.5)"/></svg></div>
+        <div class="feat-title">Emotion intelligence</div>
+        <div class="feat-desc">AI reads between the lines — understanding not just what you write, but what you mean.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="4" y="7" width="20" height="15" rx="2" stroke="rgba(45,212,191,0.5)" stroke-width="1.5"/><path d="M11 11l8 4-8 4V11z" fill="rgba(45,212,191,0.4)"/><path d="M7 4h14" stroke="rgba(45,212,191,0.3)" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="feat-title">Healing content</div>
+        <div class="feat-desc">Movies, music, and books chosen for your emotional state — not your watch history.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 24S5 19 5 12.5A4.5 4.5 0 0114 9a4.5 4.5 0 019 3.5C23 19 14 24 14 24z" stroke="rgba(251,113,133,0.5)" stroke-width="1.5" fill="rgba(251,113,133,0.08)"/></svg></div>
+        <div class="feat-title">Quiet rooms</div>
+        <div class="feat-desc">Matched with 2–3 people who feel the same. Watch together in silence or share a thought.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4 14h20M4 9h8M4 19h12" stroke="rgba(251,191,36,0.6)" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="feat-title">All your platforms</div>
+        <div class="feat-desc">Link Netflix, Spotify, Prime, Disney+ and more. One ReFeel subscription unlocks everything.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M6 22V8l8-4 8 4v14" stroke="rgba(167,139,250,0.5)" stroke-width="1.5" stroke-linejoin="round"/><rect x="11" y="15" width="6" height="7" rx="1" stroke="rgba(167,139,250,0.5)" stroke-width="1.3"/></svg></div>
+        <div class="feat-title">Mood journey</div>
+        <div class="feat-desc">Track your emotional recovery over time. See your patterns and celebrate progress.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4l2.5 7.5H24l-6.25 4.5 2.5 7.5L14 19l-6.25 4.5 2.5-7.5L4 11.5h7.5L14 4z" stroke="rgba(45,212,191,0.5)" stroke-width="1.5" fill="rgba(45,212,191,0.06)"/></svg></div>
+        <div class="feat-title">Private &amp; safe</div>
+        <div class="feat-desc">Anonymous rooms. No social profiles. No ads. Your emotional data is yours alone.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PC DEMO — LAPTOP FRAME -->
+  <section class="laptop-section" id="pc-demo">
+    <div class="laptop-section-header">
+      <h2>Also beautiful on desktop</h2>
+      <p>The full ReFeel experience — your emotional journey across every screen.</p>
+    </div>
+    <div class="laptop-wrap">
+      <div class="laptop-screen-bezel">
+        <div class="laptop-camera-dot"></div>
+        <div class="laptop-inner-screen">
+          <div class="laptop-app">
+            <div class="laptop-app-nav">
+              <div class="laptop-logo">Re<em>Feel</em></div>
+              <div class="laptop-nav-links"><span>Try it</span><span>Features</span><span>Pricing</span></div>
+              <div class="laptop-nav-btn">Open App</div>
+            </div>
+            <div class="laptop-app-body">
+              <div class="laptop-sidebar">
+                <div class="laptop-sidebar-label">Your journey</div>
+                <div class="laptop-step ls-done"><div class="lss-num">1</div>Open ReFeel</div>
+                <div class="laptop-step ls-done"><div class="lss-num">2</div>Share feelings</div>
+                <div class="laptop-step ls-active"><div class="lss-num">3</div>AI understands you</div>
+                <div class="laptop-step"><div class="lss-num">4</div>Healing content</div>
+                <div class="laptop-step"><div class="lss-num">5</div>Find your people</div>
+              </div>
+              <div class="laptop-main-area">
+                <div class="laptop-screen-card">
+                  <div class="laptop-ai-orb">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="rgba(45,212,191,0.4)" stroke-width="1"/><circle cx="16" cy="16" r="9" fill="rgba(45,212,191,0.06)" stroke="rgba(45,212,191,0.3)" stroke-width="1"/><circle cx="16" cy="16" r="4" fill="rgba(45,212,191,0.3)"/></svg>
+                  </div>
+                  <div class="laptop-ai-msg">"It sounds like you're carrying something heavy. That takes courage — reaching out is the first step back."</div>
+                  <div class="laptop-tags">
+                    <span class="lt purple">Loneliness</span>
+                    <span class="lt teal">Seeking warmth</span>
+                    <span class="lt rose">Anxiety</span>
+                  </div>
+                  <div class="laptop-bar-row">
+                    <span class="lbr-label">Emotional intensity</span>
+                    <div class="laptop-bar"><div class="laptop-bar-fill" style="width:72%"></div></div>
+                    <span class="lbr-val">72%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="laptop-right-panel">
+                <div class="laptop-sidebar-label">Design intent</div>
+                <div class="laptop-dnote"><b>Cosmic darkness</b> signals safety &amp; depth</div>
+                <div class="laptop-dnote"><b>Anonymous rooms</b> — no social pressure</div>
+                <div class="laptop-dnote"><b>Platform linking</b> — no new subscriptions</div>
+                <div class="laptop-stats">
+                  <div class="laptop-stat"><div class="ls-val">2.4k</div><div class="ls-lbl">In rooms</div></div>
+                  <div class="laptop-stat"><div class="ls-val">94%</div><div class="ls-lbl">Feel better</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="laptop-hinge"></div>
+      <div class="laptop-base"><div class="laptop-trackpad"></div></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-logo">Re<em>Feel</em></div>
+    <div class="footer-links">
+      <a href="#" onclick="showModal('privacy')">Privacy</a>
+      <a href="#" onclick="showModal('safety')">Safety</a>
+      <a href="#" onclick="showModal('about')">About</a>
+      <a href="#" onclick="showModal('uci')">UCI Designathon 2026</a>
+    </div>
+    <div class="footer-copy">© 2026 ReFeel · Lost &amp; Found theme</div>
+  </footer>
+
+</div><!-- /desktop -->
+
+<!-- VIDEO MODAL (for movie trailers) -->
+<div class="video-modal" id="video-modal" onclick="closeVideoModal(event)">
+  <div class="vm-inner">
+    <button class="vm-close" onclick="closeVideoModal()">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="vm-title" id="vm-title">Movie Trailer</div>
+    <div class="vm-frame" id="vm-frame">
+      <!-- Trailer poster shown here; real YouTube link opens in new tab -->
+    </div>
+    <div class="vm-note" id="vm-note">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="rgba(167,139,250,0.5)" stroke-width="1"/><path d="M6 4v3M6 8.5v.5" stroke="rgba(167,139,250,0.6)" stroke-width="1" stroke-linecap="round"/></svg>
+      Trailer via YouTube — full film available on linked platform
+    </div>
+  </div>
+</div>
+
+<!-- INFO MODAL -->
+<div class="info-modal" id="info-modal" onclick="closeInfoModal(event)">
+  <div class="im-inner">
+    <button class="vm-close" onclick="closeInfoModal()">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="im-title" id="im-title"></div>
+    <div class="im-body" id="im-body"></div>
+  </div>
+</div>
+<!-- 💧 WATER CURSOR -->
+<div id="water-drop"></div>
+
+<!-- Enable motion button (for demo) -->
+<button onclick="enableGyro()" class="gyro-enable">
+  Enable Motion
+</button>
+
+<script src="app.js"></script>
+</body>
+</html>
